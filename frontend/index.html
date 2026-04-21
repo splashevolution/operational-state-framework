@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OSF — Operational State Framework</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #0a0b0d;
+  --bg2:      #0f1115;
+  --bg3:      #141720;
+  --border:   #1e2330;
+  --border2:  #2a3045;
+  --text:     #c8cdd8;
+  --text2:    #6b7385;
+  --text3:    #3a4055;
+  --stable:   #00c97a;
+  --stable2:  #003d24;
+  --stable3:  #001a10;
+  --degraded: #f0a500;
+  --degraded2:#3d2800;
+  --degraded3:#1a1000;
+  --atrisk:   #e83a3a;
+  --atrisk2:  #3d0a0a;
+  --atrisk3:  #1a0404;
+  --mono:     'JetBrains Mono', monospace;
+  --display:  'Syne', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--bg); color: var(--text); font-family: var(--mono); font-size: 13px; }
+body { min-height: 100vh; display: flex; flex-direction: column; }
+
+/* ── Scanline overlay ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; pointer-events: none; z-index: 9999;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px);
+}
+
+/* ── Header ── */
+header {
+  border-bottom: 1px solid var(--border);
+  padding: 0 32px;
+  height: 56px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--bg2);
+  position: sticky; top: 0; z-index: 100;
+}
+.logo { font-family: var(--display); font-size: 18px; font-weight: 800; letter-spacing: -0.5px; color: #fff; }
+.logo span { color: var(--stable); }
+.header-meta { display: flex; align-items: center; gap: 24px; }
+.clock { font-size: 11px; color: var(--text2); letter-spacing: 0.5px; }
+.pulse-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--stable); animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(0.8)} }
+
+/* ── Layout ── */
+main { flex: 1; padding: 24px 32px; max-width: 1400px; width: 100%; margin: 0 auto; }
+
+/* ── Scenario bar ── */
+.scenario-bar {
+  display: flex; gap: 8px; margin-bottom: 24px; align-items: center;
+  flex-wrap: wrap;
+}
+.scenario-label { font-size: 10px; color: var(--text3); letter-spacing: 1px; text-transform: uppercase; margin-right: 8px; }
+.scn-btn {
+  font-family: var(--mono); font-size: 11px; font-weight: 500;
+  padding: 6px 14px; border-radius: 4px; cursor: pointer;
+  border: 1px solid var(--border2); background: var(--bg3); color: var(--text2);
+  transition: all 0.15s; letter-spacing: 0.5px;
+}
+.scn-btn:hover { border-color: var(--text2); color: var(--text); }
+.scn-btn.active-stable  { border-color: var(--stable);   color: var(--stable);   background: var(--stable3); }
+.scn-btn.active-degraded{ border-color: var(--degraded); color: var(--degraded); background: var(--degraded3); }
+.scn-btn.active-atrisk  { border-color: var(--atrisk);   color: var(--atrisk);   background: var(--atrisk3); }
+
+.drop-zone {
+  margin-left: auto;
+  border: 1px dashed var(--border2); border-radius: 4px;
+  padding: 6px 14px; font-size: 11px; color: var(--text3);
+  cursor: pointer; transition: all 0.15s;
+}
+.drop-zone:hover { border-color: var(--text2); color: var(--text2); }
+.drop-zone.drag-over { border-color: var(--stable); color: var(--stable); }
+#file-input { display: none; }
+
+/* ── State card ── */
+.state-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 28px 32px;
+  margin-bottom: 24px;
+  background: var(--bg2);
+  transition: border-color 0.4s, background 0.4s;
+  position: relative; overflow: hidden;
+}
+.state-card::before {
+  content: '';
+  position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+  transition: background 0.4s;
+}
+.state-stable  { border-color: #0d2a1a; } .state-stable::before  { background: var(--stable); }
+.state-degraded{ border-color: #2a1e00; } .state-degraded::before{ background: var(--degraded); }
+.state-atrisk  { border-color: #2a0a0a; } .state-atrisk::before  { background: var(--atrisk); }
+
+.state-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.service-name { font-family: var(--display); font-size: 22px; font-weight: 700; color: #fff; letter-spacing: -0.5px; }
+.eval-time { font-size: 10px; color: var(--text3); margin-top: 4px; letter-spacing: 0.5px; }
+
+.state-badge {
+  font-family: var(--display); font-size: 28px; font-weight: 800;
+  letter-spacing: -1px; transition: color 0.4s;
+}
+.state-stable   .state-badge { color: var(--stable); }
+.state-degraded .state-badge { color: var(--degraded); }
+.state-atrisk   .state-badge { color: var(--atrisk); animation: flicker 0.8s ease-in-out infinite; }
+@keyframes flicker { 0%,100%{opacity:1} 85%{opacity:0.85} }
+
+.summary-text {
+  margin-top: 16px; font-size: 13px; color: var(--text2);
+  border-top: 1px solid var(--border); padding-top: 14px;
+  line-height: 1.7;
+}
+
+/* ── Metrics row ── */
+.metrics-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px,1fr)); gap: 12px; margin-bottom: 24px; }
+.metric {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 6px; padding: 16px;
+}
+.metric-val { font-size: 22px; font-weight: 700; color: #fff; font-family: var(--display); }
+.metric-label { font-size: 10px; color: var(--text3); letter-spacing: 0.8px; text-transform: uppercase; margin-top: 4px; }
+
+/* ── Two-column layout ── */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+@media(max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+
+/* ── Panel ── */
+.panel { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.panel-header {
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--border);
+  font-size: 10px; color: var(--text3); letter-spacing: 1px; text-transform: uppercase;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.panel-body { padding: 0; }
+
+/* ── Evidence list ── */
+.evidence-list { list-style: none; }
+.evidence-item {
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--border);
+  display: flex; gap: 12px; align-items: flex-start;
+  animation: slideIn 0.3s ease both;
+}
+@keyframes slideIn { from{opacity:0;transform:translateX(-8px)} to{opacity:1;transform:none} }
+.evidence-item:last-child { border-bottom: none; }
+.sev-badge {
+  font-size: 9px; font-weight: 700; letter-spacing: 0.8px;
+  padding: 2px 6px; border-radius: 3px; flex-shrink: 0; margin-top: 2px;
+  text-transform: uppercase;
+}
+.sev-CRITICAL { background: var(--atrisk2);   color: var(--atrisk);   border: 1px solid var(--atrisk); }
+.sev-HIGH     { background: #2d1400;           color: #ff6b1a;         border: 1px solid #7a3000; }
+.sev-MEDIUM   { background: var(--degraded2);  color: var(--degraded); border: 1px solid #6b4400; }
+.sev-LOW      { background: #0d1a0d;           color: var(--stable);   border: 1px solid #0d3018; }
+.sev-INFO     { background: var(--bg3);        color: var(--text3);    border: 1px solid var(--border); }
+.ev-desc { font-size: 12px; color: var(--text); line-height: 1.5; }
+.ev-meta { font-size: 10px; color: var(--text3); margin-top: 3px; }
+.ev-source { color: var(--text2); }
+.ev-trend {
+  margin-left: 6px; font-size: 9px; letter-spacing: 0.5px; padding: 1px 5px;
+  border-radius: 2px; background: var(--bg3); color: var(--text3);
+}
+
+/* ── Domain bars ── */
+.domain-row {
+  padding: 10px 18px;
+  display: flex; align-items: center; gap: 12px;
+  border-bottom: 1px solid var(--border);
+}
+.domain-row:last-child { border-bottom: none; }
+.domain-name { font-size: 10px; color: var(--text2); letter-spacing: 0.5px; width: 90px; flex-shrink: 0; }
+.domain-bar-bg { flex: 1; height: 4px; background: var(--bg3); border-radius: 2px; }
+.domain-bar-fill { height: 100%; border-radius: 2px; transition: width 0.6s cubic-bezier(0.4,0,0.2,1); }
+.domain-count { font-size: 10px; color: var(--text3); width: 20px; text-align: right; }
+
+/* ── Signal feed ── */
+.feed-item {
+  padding: 8px 18px;
+  border-bottom: 1px solid var(--border);
+  display: flex; gap: 10px; align-items: baseline;
+  font-size: 11px; color: var(--text2);
+  animation: feedIn 0.2s ease both;
+}
+@keyframes feedIn { from{opacity:0;transform:translateY(-4px)} to{opacity:1;transform:none} }
+.feed-item:last-child { border-bottom: none; }
+.feed-ts { color: var(--text3); width: 80px; flex-shrink: 0; font-size: 10px; }
+.feed-sev { width: 60px; flex-shrink: 0; }
+.feed-msg { flex: 1; line-height: 1.4; }
+
+/* ── Empty state ── */
+.empty { padding: 32px 18px; text-align: center; color: var(--text3); font-size: 11px; line-height: 2; }
+
+/* ── Footer ── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 12px 32px;
+  font-size: 10px; color: var(--text3); letter-spacing: 0.5px;
+  display: flex; justify-content: space-between; align-items: center;
+  background: var(--bg2);
+}
+footer a { color: var(--text2); text-decoration: none; }
+footer a:hover { color: var(--stable); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">OSF<span>.</span></div>
+  <div class="header-meta">
+    <div class="clock" id="clock">--:--:-- UTC</div>
+    <div class="pulse-dot" id="pulse"></div>
+  </div>
+</header>
+
+<main>
+
+  <!-- Scenario bar -->
+  <div class="scenario-bar">
+    <span class="scenario-label">Scenario</span>
+    <button class="scn-btn" id="btn-stable"   onclick="loadScenario('stable')">STABLE</button>
+    <button class="scn-btn" id="btn-degraded" onclick="loadScenario('degraded')">DEGRADED</button>
+    <button class="scn-btn" id="btn-atrisk"   onclick="loadScenario('at-risk')">AT-RISK</button>
+
+    <div class="drop-zone" id="drop-zone" onclick="document.getElementById('file-input').click()">
+      &#8679; drop signal JSON / click to load
+    </div>
+    <input type="file" id="file-input" accept=".json" multiple onchange="loadFiles(this.files)">
+  </div>
+
+  <!-- State card -->
+  <div class="state-card" id="state-card">
+    <div class="state-top">
+      <div>
+        <div class="service-name" id="service-name">—</div>
+        <div class="eval-time" id="eval-time">SELECT A SCENARIO OR LOAD SIGNAL FILES</div>
+      </div>
+      <div class="state-badge" id="state-badge">—</div>
+    </div>
+    <div class="summary-text" id="summary-text">Choose a scenario above to see the operational state engine in action.</div>
+  </div>
+
+  <!-- Metrics -->
+  <div class="metrics-row" id="metrics-row">
+    <div class="metric"><div class="metric-val" id="m-total">—</div><div class="metric-label">Total signals</div></div>
+    <div class="metric"><div class="metric-val" id="m-active">—</div><div class="metric-label">Active signals</div></div>
+    <div class="metric"><div class="metric-val" id="m-domains">—</div><div class="metric-label">Domains triggered</div></div>
+    <div class="metric"><div class="metric-val" id="m-critical">—</div><div class="metric-label">Critical / High</div></div>
+    <div class="metric"><div class="metric-val" id="m-window">15m</div><div class="metric-label">Correlation window</div></div>
+  </div>
+
+  <!-- Two-column: Evidence + Domain heatmap -->
+  <div class="two-col">
+    <div class="panel">
+      <div class="panel-header"><span>Evidence</span><span id="ev-count">—</span></div>
+      <div class="panel-body"><ul class="evidence-list" id="evidence-list"><li class="empty">No signals evaluated</li></ul></div>
+    </div>
+    <div class="panel">
+      <div class="panel-header"><span>Domain activity</span></div>
+      <div class="panel-body" id="domain-panel"><div class="empty">—</div></div>
+    </div>
+  </div>
+
+  <!-- Full-width: Signal feed -->
+  <div class="panel">
+    <div class="panel-header"><span>Signal feed</span><span id="feed-count">—</span></div>
+    <div class="panel-body" id="signal-feed"><div class="empty">No signals loaded</div></div>
+  </div>
+
+</main>
+
+<footer>
+  <span>OSF — Operational State Framework &nbsp;·&nbsp; <a href="https://github.com/splashevolution/operational-state-framework" target="_blank">github.com/splashevolution/operational-state-framework</a></span>
+  <span id="source-label">—</span>
+</footer>
+
+<script>
+// ── Clock ─────────────────────────────────────────────────────────────────────
+function tick() {
+  const now = new Date();
+  const h = String(now.getUTCHours()).padStart(2,'0');
+  const m = String(now.getUTCMinutes()).padStart(2,'0');
+  const s = String(now.getUTCSeconds()).padStart(2,'0');
+  document.getElementById('clock').textContent = h+':'+m+':'+s+' UTC';
+}
+setInterval(tick, 1000); tick();
+
+// ── Scenarios (mirrors demo.py — UPPERCASE severity & domain) ─────────────────
+function now() { return new Date().toISOString(); }
+
+const SCENARIOS = {
+  stable: {
+    signals: [
+      { signal_id:'st-001', signal_type:'performance', severity:'LOW',  domain:'PERFORMANCE', service:'Auth-Service',   timestamp: now(), description:'All endpoints within SLO. P99 latency: 45ms.', source:'apm-tool', trend:'STABLE' },
+      { signal_id:'st-002', signal_type:'health',      severity:'LOW',  domain:'HEALTH',      service:'Auth-Service',   timestamp: now(), description:'Health checks passing — all 6 replicas healthy.', source:'k8s-monitor', trend:'STABLE' },
+    ]
+  },
+  degraded: {
+    signals: [
+      { signal_id:'dg-001', signal_type:'performance', severity:'MEDIUM', domain:'PERFORMANCE', service:'Search-Service', timestamp: now(), description:'P95 latency elevated: 850ms vs 300ms SLO.', source:'apm-tool', trend:'SUSTAINED' },
+      { signal_id:'dg-002', signal_type:'change',      severity:'MEDIUM', domain:'CHANGE',      service:'Search-Service', timestamp: now(), description:'Config change deployed: search ranking weights updated.', source:'deploy-pipeline', trend:'EMERGING' },
+      { signal_id:'dg-003', signal_type:'experience',  severity:'MEDIUM', domain:'EXPERIENCE',  service:'Search-Service', timestamp: now(), description:'User-reported search quality drop — 23 support tickets in 30 min.', source:'support-tracker', trend:'WORSENING' },
+    ]
+  },
+  'at-risk': {
+    signals: [
+      { signal_id:'ar-001', signal_type:'failure',     severity:'CRITICAL', domain:'FAILURE',     service:'Payment-Service', timestamp: now(), description:'Database connection pool exhausted — all threads blocked.', source:'db-monitor', trend:'WORSENING' },
+      { signal_id:'ar-002', signal_type:'performance', severity:'HIGH',     domain:'PERFORMANCE', service:'Payment-Service', timestamp: now(), description:'P99 latency spike: 4200ms vs 200ms baseline.', source:'apm-tool', trend:'WORSENING' },
+      { signal_id:'ar-003', signal_type:'experience',  severity:'HIGH',     domain:'EXPERIENCE',  service:'Payment-Service', timestamp: now(), description:'Error rate elevated: 8.3% over last 5 minutes.', source:'error-tracker', trend:'SUSTAINED' },
+      { signal_id:'ar-004', signal_type:'impact',      severity:'HIGH',     domain:'IMPACT',      service:'Payment-Service', timestamp: now(), description:'Checkout failure rate: 12% — revenue impact confirmed.', source:'business-monitor', trend:'WORSENING' },
+    ]
+  }
+};
+
+// ── State engine (JS port of state_engine.py) ─────────────────────────────────
+const SEV_WEIGHT = { CRITICAL:10, HIGH:5, MEDIUM:2, LOW:1, INFO:0 };
+const DEGRADED_SEVS  = new Set(['MEDIUM','HIGH']);
+const AT_RISK_SEVS   = new Set(['HIGH','CRITICAL']);
+const CRITICAL_DOMAINS = new Set(['EXPERIENCE','PERFORMANCE','FAILURE','IMPACT']);
+const WINDOW_MINUTES = 15;
+
+function determineState(signals) {
+  if (!signals || signals.length === 0) return { state:'STABLE', service:null, evidence:[], reason:['No signals present'], evaluated_at: new Date().toISOString() };
+
+  const asOf = new Date();
+  const windowMs = WINDOW_MINUTES * 60 * 1000;
+
+  // Group by service (first service wins — mirrors Python engine)
+  const serviceMap = {};
+  for (const s of signals) {
+    if (!serviceMap[s.service]) serviceMap[s.service] = [];
+    serviceMap[s.service].push(s);
+  }
+  const [service, svcSignals] = Object.entries(serviceMap)[0];
+
+  // Filter within window
+  const active = svcSignals.filter(s => {
+    const ts = new Date(s.timestamp);
+    return Math.abs(asOf - ts) <= windowMs;
+  });
+
+  if (active.length === 0) return { state:'STABLE', service, evidence:[], reason:['No recent signals within correlation window'], evaluated_at: asOf.toISOString(), allSignals: svcSignals };
+
+  const degradedEv = [], atRiskEv = [];
+  for (const s of active) {
+    const sev = (s.severity||'').toUpperCase();
+    const dom = (s.domain||'').toUpperCase();
+    if (DEGRADED_SEVS.has(sev)) degradedEv.push(s);
+    if (AT_RISK_SEVS.has(sev) && CRITICAL_DOMAINS.has(dom)) atRiskEv.push(s);
+  }
+
+  let state, evidence, reason;
+  if (atRiskEv.length >= 2) {
+    state = 'AT-RISK'; evidence = atRiskEv;
+    reason = ['Multiple high-severity signals correlated across domains'];
+  } else if (degradedEv.length > 0) {
+    state = 'DEGRADED'; evidence = degradedEv;
+    reason = ['Sustained abnormal behavior detected'];
+  } else {
+    state = 'STABLE'; evidence = [];
+    reason = ['Signals present but below degradation threshold'];
+  }
+
+  return { state, service, evidence, reason, evaluated_at: asOf.toISOString(), allSignals: active };
+}
+
+// ── Render ────────────────────────────────────────────────────────────────────
+const SEV_ORDER = ['CRITICAL','HIGH','MEDIUM','LOW','INFO'];
+const SEV_COLOR = { CRITICAL:'var(--atrisk)', HIGH:'#ff6b1a', MEDIUM:'var(--degraded)', LOW:'var(--stable)', INFO:'var(--text3)' };
+
+function render(result, sourceLabel, allSignals) {
+  const { state, service, evidence, reason, evaluated_at } = result;
+  const stateClass = { 'STABLE':'state-stable', 'DEGRADED':'state-degraded', 'AT-RISK':'state-atrisk' }[state] || '';
+  const card = document.getElementById('state-card');
+  card.className = 'state-card ' + stateClass;
+
+  document.getElementById('service-name').textContent = service || 'Unknown Service';
+  const dt = new Date(evaluated_at);
+  document.getElementById('eval-time').textContent = 'EVALUATED ' + dt.toUTCString().replace('GMT','UTC');
+  document.getElementById('state-badge').textContent = state;
+  document.getElementById('summary-text').textContent = reason[reason.length-1] || '';
+  document.getElementById('source-label').textContent = sourceLabel || '';
+
+  // Metrics
+  const signals = allSignals || [];
+  const critHigh = signals.filter(s => ['CRITICAL','HIGH'].includes((s.severity||'').toUpperCase())).length;
+  const domains = new Set(signals.map(s => (s.domain||'').toUpperCase())).size;
+  document.getElementById('m-total').textContent  = signals.length;
+  document.getElementById('m-active').textContent = signals.length;
+  document.getElementById('m-domains').textContent= domains || '—';
+  document.getElementById('m-critical').textContent = critHigh || '—';
+
+  // Evidence list
+  const evList = document.getElementById('evidence-list');
+  document.getElementById('ev-count').textContent = evidence.length ? evidence.length + ' signals' : '—';
+  if (evidence.length === 0) {
+    const msg = state === 'STABLE' ? 'No signals above degradation threshold' : 'No active signals within correlation window';
+    evList.innerHTML = `<li class="empty">${msg}</li>`;
+  } else {
+    evList.innerHTML = '';
+    evidence.forEach((s, i) => {
+      const sev = (s.severity||'INFO').toUpperCase();
+      const li = document.createElement('li');
+      li.className = 'evidence-item';
+      li.style.animationDelay = (i * 0.06) + 's';
+      li.innerHTML = `
+        <span class="sev-badge sev-${sev}">${sev}</span>
+        <div>
+          <div class="ev-desc">${s.description || '—'}</div>
+          <div class="ev-meta">
+            <span class="ev-source">${s.source || ''}</span>
+            ${s.trend ? `<span class="ev-trend">${s.trend}</span>` : ''}
+            &nbsp;·&nbsp; ${(s.domain||'').toUpperCase()} / ${(s.signal_type||'').toUpperCase()}
+          </div>
+        </div>`;
+      evList.appendChild(li);
+    });
+  }
+
+  // Domain panel
+  const domainPanel = document.getElementById('domain-panel');
+  const allDomains = ['EXPERIENCE','PERFORMANCE','FAILURE','IMPACT','CHANGE','HEALTH'];
+  const domainCounts = {};
+  signals.forEach(s => { const d = (s.domain||'UNKNOWN').toUpperCase(); domainCounts[d] = (domainCounts[d]||0)+1; });
+  const maxCount = Math.max(1, ...Object.values(domainCounts));
+  if (Object.keys(domainCounts).length === 0) {
+    domainPanel.innerHTML = '<div class="empty">—</div>';
+  } else {
+    domainPanel.innerHTML = '';
+    allDomains.forEach(d => {
+      const count = domainCounts[d] || 0;
+      const pct = Math.round((count / maxCount) * 100);
+      const hasSignals = count > 0;
+      // Pick fill color based on severity of signals in that domain
+      let fillColor = 'var(--text3)';
+      if (hasSignals) {
+        const domSigs = signals.filter(s => (s.domain||'').toUpperCase() === d);
+        const hasCrit = domSigs.some(s => s.severity === 'CRITICAL');
+        const hasHigh = domSigs.some(s => s.severity === 'HIGH');
+        const hasMed  = domSigs.some(s => s.severity === 'MEDIUM');
+        fillColor = hasCrit ? 'var(--atrisk)' : hasHigh ? '#ff6b1a' : hasMed ? 'var(--degraded)' : 'var(--stable)';
+      }
+      const row = document.createElement('div');
+      row.className = 'domain-row';
+      row.innerHTML = `
+        <span class="domain-name">${d}</span>
+        <div class="domain-bar-bg"><div class="domain-bar-fill" style="width:${pct}%;background:${fillColor}"></div></div>
+        <span class="domain-count">${count||''}</span>`;
+      domainPanel.appendChild(row);
+    });
+  }
+
+  // Signal feed (all signals, newest first)
+  const feed = document.getElementById('signal-feed');
+  document.getElementById('feed-count').textContent = signals.length ? signals.length + ' signals' : '—';
+  if (signals.length === 0) {
+    feed.innerHTML = '<div class="empty">No signals loaded</div>';
+  } else {
+    feed.innerHTML = '';
+    [...signals].reverse().forEach((s, i) => {
+      const sev = (s.severity||'INFO').toUpperCase();
+      const color = SEV_COLOR[sev] || 'var(--text3)';
+      const ts = new Date(s.timestamp);
+      const timeStr = ts.getUTCHours().toString().padStart(2,'0') + ':' +
+                      ts.getUTCMinutes().toString().padStart(2,'0') + ':' +
+                      ts.getUTCSeconds().toString().padStart(2,'0');
+      const div = document.createElement('div');
+      div.className = 'feed-item';
+      div.style.animationDelay = (i * 0.03) + 's';
+      div.innerHTML = `
+        <span class="feed-ts">${timeStr}</span>
+        <span class="feed-sev" style="color:${color}">${sev}</span>
+        <span class="feed-msg">${s.description || '—'} <span style="color:var(--text3)">· ${s.source||''}</span></span>`;
+      feed.appendChild(div);
+    });
+  }
+
+  // Update scenario button states
+  ['stable','degraded','at-risk'].forEach(k => {
+    const el = document.getElementById('btn-'+k);
+    if (el) { el.className = 'scn-btn'; }
+  });
+}
+
+// ── Scenario loader ───────────────────────────────────────────────────────────
+function loadScenario(name) {
+  const scn = SCENARIOS[name];
+  if (!scn) return;
+  const result = determineState(scn.signals);
+  const label = 'Built-in scenario: ' + name;
+  render(result, label, result.allSignals || scn.signals);
+
+  // Highlight active button
+  ['stable','degraded','at-risk'].forEach(k => {
+    const el = document.getElementById('btn-'+k);
+    if (!el) return;
+    el.className = 'scn-btn';
+    if (k === name) {
+      const cls = { stable:'active-stable', degraded:'active-degraded', 'at-risk':'active-atrisk' }[k];
+      el.className = 'scn-btn ' + cls;
+    }
+  });
+}
+
+// ── File drop / load ──────────────────────────────────────────────────────────
+function loadFiles(files) {
+  if (!files || files.length === 0) return;
+  const allSignals = [];
+  let loaded = 0;
+  const names = [];
+  Array.from(files).forEach(f => {
+    names.push(f.name);
+    const reader = new FileReader();
+    reader.onload = e => {
+      try {
+        const data = JSON.parse(e.target.result);
+        if (Array.isArray(data)) allSignals.push(...data);
+        else if (data.signals) allSignals.push(...data.signals);
+      } catch(err) { console.warn('Could not parse', f.name); }
+      loaded++;
+      if (loaded === files.length) {
+        const result = determineState(allSignals);
+        render(result, 'Files: ' + names.join(', '), result.allSignals || allSignals);
+        ['stable','degraded','at-risk'].forEach(k => {
+          const el = document.getElementById('btn-'+k);
+          if (el) el.className = 'scn-btn';
+        });
+      }
+    };
+    reader.readAsText(f);
+  });
+}
+
+const dz = document.getElementById('drop-zone');
+dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag-over'); });
+dz.addEventListener('dragleave', () => dz.classList.remove('drag-over'));
+dz.addEventListener('drop', e => {
+  e.preventDefault(); dz.classList.remove('drag-over');
+  loadFiles(e.dataTransfer.files);
+});
+document.getElementById('file-input').addEventListener('change', e => loadFiles(e.target.files));
+
+// ── Boot with at-risk ─────────────────────────────────────────────────────────
+loadScenario('at-risk');
+</script>
+</body>
+</html>
