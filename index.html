@@ -8,211 +8,169 @@
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg:       #0a0b0d;
-  --bg2:      #0f1115;
-  --bg3:      #141720;
-  --border:   #1e2330;
-  --border2:  #2a3045;
-  --text:     #c8cdd8;
-  --text2:    #6b7385;
-  --text3:    #3a4055;
-  --stable:   #00c97a;
-  --stable2:  #003d24;
-  --stable3:  #001a10;
-  --degraded: #f0a500;
-  --degraded2:#3d2800;
-  --degraded3:#1a1000;
-  --atrisk:   #e83a3a;
-  --atrisk2:  #3d0a0a;
-  --atrisk3:  #1a0404;
-  --mono:     'JetBrains Mono', monospace;
-  --display:  'Syne', sans-serif;
+  --bg:#0a0b0d;--bg2:#0f1115;--bg3:#141720;
+  --border:#1e2330;--border2:#2a3045;
+  --text:#c8cdd8;--text2:#6b7385;--text3:#3a4055;
+  --stable:#00c97a;--stable2:#003d24;--stable3:#001a10;
+  --degraded:#f0a500;--degraded2:#3d2800;--degraded3:#1a1000;
+  --atrisk:#e83a3a;--atrisk2:#3d0a0a;--atrisk3:#1a0404;
+  --mono:'JetBrains Mono',monospace;--display:'Syne',sans-serif;
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { background: var(--bg); color: var(--text); font-family: var(--mono); font-size: 13px; }
-body { min-height: 100vh; display: flex; flex-direction: column; }
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--text);font-family:var(--mono);font-size:13px}
+body{min-height:100vh;display:flex;flex-direction:column}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;
+  background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.03) 2px,rgba(0,0,0,0.03) 4px)}
 
-/* ── Scanline overlay ── */
-body::before {
-  content: '';
-  position: fixed; inset: 0; pointer-events: none; z-index: 9999;
-  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 4px);
-}
+header{border-bottom:1px solid var(--border);padding:0 32px;height:56px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--bg2);position:sticky;top:0;z-index:100}
+.logo{font-family:var(--display);font-size:18px;font-weight:800;letter-spacing:-.5px;color:#fff}
+.logo span{color:var(--stable)}
+.header-meta{display:flex;align-items:center;gap:24px}
+.clock{font-size:11px;color:var(--text2);letter-spacing:.5px}
+.pulse-dot{width:7px;height:7px;border-radius:50%;background:var(--stable);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
 
-/* ── Header ── */
-header {
-  border-bottom: 1px solid var(--border);
-  padding: 0 32px;
-  height: 56px;
-  display: flex; align-items: center; justify-content: space-between;
-  background: var(--bg2);
-  position: sticky; top: 0; z-index: 100;
-}
-.logo { font-family: var(--display); font-size: 18px; font-weight: 800; letter-spacing: -0.5px; color: #fff; }
-.logo span { color: var(--stable); }
-.header-meta { display: flex; align-items: center; gap: 24px; }
-.clock { font-size: 11px; color: var(--text2); letter-spacing: 0.5px; }
-.pulse-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--stable); animation: pulse 2s ease-in-out infinite; }
-@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(0.8)} }
-
-/* ── Layout ── */
-main { flex: 1; padding: 24px 32px; max-width: 1400px; width: 100%; margin: 0 auto; }
+main{flex:1;padding:24px 32px;max-width:1400px;width:100%;margin:0 auto}
 
 /* ── Scenario bar ── */
-.scenario-bar {
-  display: flex; gap: 8px; margin-bottom: 24px; align-items: center;
-  flex-wrap: wrap;
-}
-.scenario-label { font-size: 10px; color: var(--text3); letter-spacing: 1px; text-transform: uppercase; margin-right: 8px; }
-.scn-btn {
-  font-family: var(--mono); font-size: 11px; font-weight: 500;
-  padding: 6px 14px; border-radius: 4px; cursor: pointer;
-  border: 1px solid var(--border2); background: var(--bg3); color: var(--text2);
-  transition: all 0.15s; letter-spacing: 0.5px;
-}
-.scn-btn:hover { border-color: var(--text2); color: var(--text); }
-.scn-btn.active-stable  { border-color: var(--stable);   color: var(--stable);   background: var(--stable3); }
-.scn-btn.active-degraded{ border-color: var(--degraded); color: var(--degraded); background: var(--degraded3); }
-.scn-btn.active-atrisk  { border-color: var(--atrisk);   color: var(--atrisk);   background: var(--atrisk3); }
+.scenario-bar{display:flex;gap:8px;margin-bottom:24px;align-items:center;flex-wrap:wrap}
+.scenario-label{font-size:10px;color:var(--text3);letter-spacing:1px;text-transform:uppercase;margin-right:8px}
+.scn-btn{font-family:var(--mono);font-size:11px;font-weight:500;padding:6px 14px;border-radius:4px;
+  cursor:pointer;border:1px solid var(--border2);background:var(--bg3);color:var(--text2);
+  transition:all .15s;letter-spacing:.5px}
+.scn-btn:hover{border-color:var(--text2);color:var(--text)}
+.scn-btn.active-stable{border-color:var(--stable);color:var(--stable);background:var(--stable3)}
+.scn-btn.active-degraded{border-color:var(--degraded);color:var(--degraded);background:var(--degraded3)}
+.scn-btn.active-atrisk{border-color:var(--atrisk);color:var(--atrisk);background:var(--atrisk3)}
+.scn-btn.active-replay{border-color:#a78bfa;color:#a78bfa;background:#1a0f2e}
 
-.drop-zone {
-  margin-left: auto;
-  border: 1px dashed var(--border2); border-radius: 4px;
-  padding: 6px 14px; font-size: 11px; color: var(--text3);
-  cursor: pointer; transition: all 0.15s;
-}
-.drop-zone:hover { border-color: var(--text2); color: var(--text2); }
-.drop-zone.drag-over { border-color: var(--stable); color: var(--stable); }
-#file-input { display: none; }
+.drop-zone{margin-left:auto;border:1px dashed var(--border2);border-radius:4px;
+  padding:6px 14px;font-size:11px;color:var(--text3);cursor:pointer;transition:all .15s}
+.drop-zone:hover{border-color:var(--text2);color:var(--text2)}
+.drop-zone.drag-over{border-color:var(--stable);color:var(--stable)}
+#file-input{display:none}
+
+/* ── Replay bar ── */
+.replay-bar{background:var(--bg2);border:1px solid #2a1f4a;border-radius:8px;
+  padding:14px 20px;margin-bottom:24px;display:none;flex-direction:column;gap:10px}
+.replay-bar.visible{display:flex}
+.replay-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.replay-controls{display:flex;align-items:center;gap:8px}
+.rb-btn{font-family:var(--mono);font-size:11px;font-weight:500;padding:5px 12px;border-radius:4px;
+  cursor:pointer;border:1px solid #3d2f6b;background:#1a0f2e;color:#a78bfa;
+  transition:all .15s;letter-spacing:.5px}
+.rb-btn:hover{background:#2a1f4a;border-color:#a78bfa}
+.rb-btn:disabled{opacity:.3;cursor:default}
+.replay-pos{font-size:11px;color:var(--text2);min-width:80px;text-align:center}
+.replay-speed{font-size:10px;color:var(--text3);display:flex;align-items:center;gap:6px;margin-left:8px}
+.replay-speed select{font-family:var(--mono);font-size:10px;background:var(--bg3);
+  color:var(--text2);border:1px solid var(--border2);border-radius:3px;padding:2px 4px;cursor:pointer}
+
+/* ── Timeline ── */
+.timeline{display:flex;align-items:center;gap:0;overflow:hidden;border-radius:4px;height:6px;background:var(--bg3)}
+.tl-seg{height:100%;flex:1;transition:background .3s;cursor:pointer;min-width:4px}
+.tl-seg:hover{opacity:.8}
+.tl-seg.seg-past-stable{background:var(--stable2)}
+.tl-seg.seg-past-degraded{background:var(--degraded2)}
+.tl-seg.seg-past-atrisk{background:var(--atrisk2)}
+.tl-seg.seg-current-stable{background:var(--stable)}
+.tl-seg.seg-current-degraded{background:var(--degraded)}
+.tl-seg.seg-current-atrisk{background:var(--atrisk)}
+.tl-seg.seg-future{background:var(--bg3)}
+
+.tl-labels{display:flex;justify-content:space-between;font-size:9px;color:var(--text3);margin-top:4px;letter-spacing:.3px}
+
+/* ── State transition flash ── */
+@keyframes stateFlash{0%{opacity:.7}100%{opacity:0}}
+.state-flash{position:absolute;inset:0;pointer-events:none;border-radius:8px;opacity:0}
+.flash-stable{background:var(--stable);animation:stateFlash .6s ease-out}
+.flash-degraded{background:var(--degraded);animation:stateFlash .6s ease-out}
+.flash-atrisk{background:var(--atrisk);animation:stateFlash .6s ease-out}
 
 /* ── State card ── */
-.state-card {
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 28px 32px;
-  margin-bottom: 24px;
-  background: var(--bg2);
-  transition: border-color 0.4s, background 0.4s;
-  position: relative; overflow: hidden;
-}
-.state-card::before {
-  content: '';
-  position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
-  transition: background 0.4s;
-}
-.state-stable  { border-color: #0d2a1a; } .state-stable::before  { background: var(--stable); }
-.state-degraded{ border-color: #2a1e00; } .state-degraded::before{ background: var(--degraded); }
-.state-atrisk  { border-color: #2a0a0a; } .state-atrisk::before  { background: var(--atrisk); }
+.state-card{border:1px solid var(--border);border-radius:8px;padding:28px 32px;margin-bottom:24px;
+  background:var(--bg2);transition:border-color .4s,background .4s;position:relative;overflow:hidden}
+.state-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;transition:background .4s}
+.state-stable{border-color:#0d2a1a}.state-stable::before{background:var(--stable)}
+.state-degraded{border-color:#2a1e00}.state-degraded::before{background:var(--degraded)}
+.state-atrisk{border-color:#2a0a0a}.state-atrisk::before{background:var(--atrisk)}
+.state-top{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.service-name{font-family:var(--display);font-size:22px;font-weight:700;color:#fff;letter-spacing:-.5px}
+.eval-time{font-size:10px;color:var(--text3);margin-top:4px;letter-spacing:.5px}
+.state-badge{font-family:var(--display);font-size:28px;font-weight:800;letter-spacing:-1px;transition:color .4s}
+.state-stable .state-badge{color:var(--stable)}
+.state-degraded .state-badge{color:var(--degraded)}
+.state-atrisk .state-badge{color:var(--atrisk);animation:flicker .8s ease-in-out infinite}
+@keyframes flicker{0%,100%{opacity:1}85%{opacity:.85}}
+.summary-text{margin-top:16px;font-size:13px;color:var(--text2);border-top:1px solid var(--border);padding-top:14px;line-height:1.7}
 
-.state-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
-.service-name { font-family: var(--display); font-size: 22px; font-weight: 700; color: #fff; letter-spacing: -0.5px; }
-.eval-time { font-size: 10px; color: var(--text3); margin-top: 4px; letter-spacing: 0.5px; }
-
-.state-badge {
-  font-family: var(--display); font-size: 28px; font-weight: 800;
-  letter-spacing: -1px; transition: color 0.4s;
-}
-.state-stable   .state-badge { color: var(--stable); }
-.state-degraded .state-badge { color: var(--degraded); }
-.state-atrisk   .state-badge { color: var(--atrisk); animation: flicker 0.8s ease-in-out infinite; }
-@keyframes flicker { 0%,100%{opacity:1} 85%{opacity:0.85} }
-
-.summary-text {
-  margin-top: 16px; font-size: 13px; color: var(--text2);
-  border-top: 1px solid var(--border); padding-top: 14px;
-  line-height: 1.7;
-}
+/* ── Signal counter badge ── */
+.sig-counter{font-size:10px;padding:2px 8px;border-radius:3px;margin-left:8px;
+  background:var(--bg3);color:var(--text2);border:1px solid var(--border2)}
 
 /* ── Metrics row ── */
-.metrics-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px,1fr)); gap: 12px; margin-bottom: 24px; }
-.metric {
-  background: var(--bg2); border: 1px solid var(--border);
-  border-radius: 6px; padding: 16px;
-}
-.metric-val { font-size: 22px; font-weight: 700; color: #fff; font-family: var(--display); }
-.metric-label { font-size: 10px; color: var(--text3); letter-spacing: 0.8px; text-transform: uppercase; margin-top: 4px; }
+.metrics-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:24px}
+.metric{background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:16px}
+.metric-val{font-size:22px;font-weight:700;color:#fff;font-family:var(--display)}
+.metric-label{font-size:10px;color:var(--text3);letter-spacing:.8px;text-transform:uppercase;margin-top:4px}
 
-/* ── Two-column layout ── */
-.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
-@media(max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+/* ── Two-column ── */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
+@media(max-width:900px){.two-col{grid-template-columns:1fr}}
 
 /* ── Panel ── */
-.panel { background: var(--bg2); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
-.panel-header {
-  padding: 12px 18px;
-  border-bottom: 1px solid var(--border);
-  font-size: 10px; color: var(--text3); letter-spacing: 1px; text-transform: uppercase;
-  display: flex; align-items: center; justify-content: space-between;
-}
-.panel-body { padding: 0; }
+.panel{background:var(--bg2);border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.panel-header{padding:12px 18px;border-bottom:1px solid var(--border);
+  font-size:10px;color:var(--text3);letter-spacing:1px;text-transform:uppercase;
+  display:flex;align-items:center;justify-content:space-between}
+.panel-body{padding:0}
 
 /* ── Evidence list ── */
-.evidence-list { list-style: none; }
-.evidence-item {
-  padding: 12px 18px;
-  border-bottom: 1px solid var(--border);
-  display: flex; gap: 12px; align-items: flex-start;
-  animation: slideIn 0.3s ease both;
-}
-@keyframes slideIn { from{opacity:0;transform:translateX(-8px)} to{opacity:1;transform:none} }
-.evidence-item:last-child { border-bottom: none; }
-.sev-badge {
-  font-size: 9px; font-weight: 700; letter-spacing: 0.8px;
-  padding: 2px 6px; border-radius: 3px; flex-shrink: 0; margin-top: 2px;
-  text-transform: uppercase;
-}
-.sev-CRITICAL { background: var(--atrisk2);   color: var(--atrisk);   border: 1px solid var(--atrisk); }
-.sev-HIGH     { background: #2d1400;           color: #ff6b1a;         border: 1px solid #7a3000; }
-.sev-MEDIUM   { background: var(--degraded2);  color: var(--degraded); border: 1px solid #6b4400; }
-.sev-LOW      { background: #0d1a0d;           color: var(--stable);   border: 1px solid #0d3018; }
-.sev-INFO     { background: var(--bg3);        color: var(--text3);    border: 1px solid var(--border); }
-.ev-desc { font-size: 12px; color: var(--text); line-height: 1.5; }
-.ev-meta { font-size: 10px; color: var(--text3); margin-top: 3px; }
-.ev-source { color: var(--text2); }
-.ev-trend {
-  margin-left: 6px; font-size: 9px; letter-spacing: 0.5px; padding: 1px 5px;
-  border-radius: 2px; background: var(--bg3); color: var(--text3);
-}
+.evidence-list{list-style:none}
+.evidence-item{padding:12px 18px;border-bottom:1px solid var(--border);
+  display:flex;gap:12px;align-items:flex-start;animation:slideIn .3s ease both}
+@keyframes slideIn{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+.evidence-item:last-child{border-bottom:none}
+.sev-badge{font-size:9px;font-weight:700;letter-spacing:.8px;padding:2px 6px;border-radius:3px;
+  flex-shrink:0;margin-top:2px;text-transform:uppercase}
+.sev-CRITICAL{background:var(--atrisk2);color:var(--atrisk);border:1px solid var(--atrisk)}
+.sev-HIGH{background:#2d1400;color:#ff6b1a;border:1px solid #7a3000}
+.sev-MEDIUM{background:var(--degraded2);color:var(--degraded);border:1px solid #6b4400}
+.sev-LOW{background:#0d1a0d;color:var(--stable);border:1px solid #0d3018}
+.sev-INFO{background:var(--bg3);color:var(--text3);border:1px solid var(--border)}
+.ev-desc{font-size:12px;color:var(--text);line-height:1.5}
+.ev-meta{font-size:10px;color:var(--text3);margin-top:3px}
+.ev-source{color:var(--text2)}
+.ev-trend{margin-left:6px;font-size:9px;letter-spacing:.5px;padding:1px 5px;
+  border-radius:2px;background:var(--bg3);color:var(--text3)}
 
 /* ── Domain bars ── */
-.domain-row {
-  padding: 10px 18px;
-  display: flex; align-items: center; gap: 12px;
-  border-bottom: 1px solid var(--border);
-}
-.domain-row:last-child { border-bottom: none; }
-.domain-name { font-size: 10px; color: var(--text2); letter-spacing: 0.5px; width: 90px; flex-shrink: 0; }
-.domain-bar-bg { flex: 1; height: 4px; background: var(--bg3); border-radius: 2px; }
-.domain-bar-fill { height: 100%; border-radius: 2px; transition: width 0.6s cubic-bezier(0.4,0,0.2,1); }
-.domain-count { font-size: 10px; color: var(--text3); width: 20px; text-align: right; }
+.domain-row{padding:10px 18px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border)}
+.domain-row:last-child{border-bottom:none}
+.domain-name{font-size:10px;color:var(--text2);letter-spacing:.5px;width:90px;flex-shrink:0}
+.domain-bar-bg{flex:1;height:4px;background:var(--bg3);border-radius:2px}
+.domain-bar-fill{height:100%;border-radius:2px;transition:width .6s cubic-bezier(.4,0,.2,1)}
+.domain-count{font-size:10px;color:var(--text3);width:20px;text-align:right}
 
-/* ── Signal feed ── */
-.feed-item {
-  padding: 8px 18px;
-  border-bottom: 1px solid var(--border);
-  display: flex; gap: 10px; align-items: baseline;
-  font-size: 11px; color: var(--text2);
-  animation: feedIn 0.2s ease both;
-}
-@keyframes feedIn { from{opacity:0;transform:translateY(-4px)} to{opacity:1;transform:none} }
-.feed-item:last-child { border-bottom: none; }
-.feed-ts { color: var(--text3); width: 80px; flex-shrink: 0; font-size: 10px; }
-.feed-sev { width: 60px; flex-shrink: 0; }
-.feed-msg { flex: 1; line-height: 1.4; }
+/* ── Feed ── */
+.feed-item{padding:8px 18px;border-bottom:1px solid var(--border);
+  display:flex;gap:10px;align-items:baseline;font-size:11px;color:var(--text2);
+  animation:feedIn .2s ease both}
+@keyframes feedIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.feed-item:last-child{border-bottom:none}
+.feed-item.feed-new{background:rgba(167,139,250,.05)}
+.feed-ts{color:var(--text3);width:80px;flex-shrink:0;font-size:10px}
+.feed-sev{width:60px;flex-shrink:0}
+.feed-msg{flex:1;line-height:1.4}
 
-/* ── Empty state ── */
-.empty { padding: 32px 18px; text-align: center; color: var(--text3); font-size: 11px; line-height: 2; }
+.empty{padding:32px 18px;text-align:center;color:var(--text3);font-size:11px;line-height:2}
 
-/* ── Footer ── */
-footer {
-  border-top: 1px solid var(--border);
-  padding: 12px 32px;
-  font-size: 10px; color: var(--text3); letter-spacing: 0.5px;
-  display: flex; justify-content: space-between; align-items: center;
-  background: var(--bg2);
-}
-footer a { color: var(--text2); text-decoration: none; }
-footer a:hover { color: var(--stable); }
+footer{border-top:1px solid var(--border);padding:12px 32px;font-size:10px;color:var(--text3);
+  letter-spacing:.5px;display:flex;justify-content:space-between;align-items:center;background:var(--bg2)}
+footer a{color:var(--text2);text-decoration:none}
+footer a:hover{color:var(--stable)}
 </style>
 </head>
 <body>
@@ -221,27 +179,52 @@ footer a:hover { color: var(--stable); }
   <div class="logo">OSF<span>.</span></div>
   <div class="header-meta">
     <div class="clock" id="clock">--:--:-- UTC</div>
-    <div class="pulse-dot" id="pulse"></div>
+    <div class="pulse-dot"></div>
   </div>
 </header>
 
 <main>
-
   <!-- Scenario bar -->
   <div class="scenario-bar">
     <span class="scenario-label">Scenario</span>
     <button class="scn-btn" id="btn-stable"   onclick="loadScenario('stable')">STABLE</button>
     <button class="scn-btn" id="btn-degraded" onclick="loadScenario('degraded')">DEGRADED</button>
     <button class="scn-btn" id="btn-atrisk"   onclick="loadScenario('at-risk')">AT-RISK</button>
-
+    <button class="scn-btn" id="btn-replay"   onclick="startReplay()">&#9654; REPLAY</button>
     <div class="drop-zone" id="drop-zone" onclick="document.getElementById('file-input').click()">
       &#8679; drop signal JSON / click to load
     </div>
-    <input type="file" id="file-input" accept=".json" multiple onchange="loadFiles(this.files)">
+    <input type="file" id="file-input" accept=".json" multiple>
+  </div>
+
+  <!-- Replay controls (hidden until replay mode) -->
+  <div class="replay-bar" id="replay-bar">
+    <div class="replay-top">
+      <div class="replay-controls">
+        <button class="rb-btn" id="rb-prev" onclick="replayStep(-1)">&#8592; PREV</button>
+        <button class="rb-btn" id="rb-play" onclick="replayToggle()">&#9646;&#9646; PAUSE</button>
+        <button class="rb-btn" id="rb-next" onclick="replayStep(1)">NEXT &#8594;</button>
+        <button class="rb-btn" onclick="replayReset()">&#8635; RESET</button>
+      </div>
+      <div class="replay-pos" id="replay-pos">Signal 0 / 0</div>
+      <div class="replay-speed">
+        <span>Speed</span>
+        <select id="replay-speed" onchange="setReplaySpeed(this.value)">
+          <option value="2000">0.5×</option>
+          <option value="1200" selected>1×</option>
+          <option value="600">2×</option>
+          <option value="300">4×</option>
+        </select>
+      </div>
+      <div style="margin-left:auto;font-size:10px;color:var(--text3)" id="replay-label">Web-Browsing-Service incident · Jan 12 2026</div>
+    </div>
+    <div class="timeline" id="timeline"></div>
+    <div class="tl-labels" id="tl-labels"></div>
   </div>
 
   <!-- State card -->
   <div class="state-card" id="state-card">
+    <div class="state-flash" id="state-flash"></div>
     <div class="state-top">
       <div>
         <div class="service-name" id="service-name">—</div>
@@ -249,11 +232,11 @@ footer a:hover { color: var(--stable); }
       </div>
       <div class="state-badge" id="state-badge">—</div>
     </div>
-    <div class="summary-text" id="summary-text">Choose a scenario above to see the operational state engine in action.</div>
+    <div class="summary-text" id="summary-text">Choose a scenario above or hit REPLAY to watch the Web-Browsing-Service incident unfold signal by signal.</div>
   </div>
 
   <!-- Metrics -->
-  <div class="metrics-row" id="metrics-row">
+  <div class="metrics-row">
     <div class="metric"><div class="metric-val" id="m-total">—</div><div class="metric-label">Total signals</div></div>
     <div class="metric"><div class="metric-val" id="m-active">—</div><div class="metric-label">Active signals</div></div>
     <div class="metric"><div class="metric-val" id="m-domains">—</div><div class="metric-label">Domains triggered</div></div>
@@ -261,7 +244,7 @@ footer a:hover { color: var(--stable); }
     <div class="metric"><div class="metric-val" id="m-window">15m</div><div class="metric-label">Correlation window</div></div>
   </div>
 
-  <!-- Two-column: Evidence + Domain heatmap -->
+  <!-- Evidence + Domain -->
   <div class="two-col">
     <div class="panel">
       <div class="panel-header"><span>Evidence</span><span id="ev-count">—</span></div>
@@ -273,12 +256,14 @@ footer a:hover { color: var(--stable); }
     </div>
   </div>
 
-  <!-- Full-width: Signal feed -->
+  <!-- Signal feed -->
   <div class="panel">
-    <div class="panel-header"><span>Signal feed</span><span id="feed-count">—</span></div>
+    <div class="panel-header">
+      <span>Signal feed</span>
+      <span id="feed-count">—</span>
+    </div>
     <div class="panel-body" id="signal-feed"><div class="empty">No signals loaded</div></div>
   </div>
-
 </main>
 
 <footer>
@@ -287,272 +272,347 @@ footer a:hover { color: var(--stable); }
 </footer>
 
 <script>
-// ── Clock ─────────────────────────────────────────────────────────────────────
-function tick() {
-  const now = new Date();
-  const h = String(now.getUTCHours()).padStart(2,'0');
-  const m = String(now.getUTCMinutes()).padStart(2,'0');
-  const s = String(now.getUTCSeconds()).padStart(2,'0');
-  document.getElementById('clock').textContent = h+':'+m+':'+s+' UTC';
+// ── Clock ──────────────────────────────────────────────────────────────────────
+function tick(){
+  const n=new Date();
+  document.getElementById('clock').textContent=
+    String(n.getUTCHours()).padStart(2,'0')+':'+
+    String(n.getUTCMinutes()).padStart(2,'0')+':'+
+    String(n.getUTCSeconds()).padStart(2,'0')+' UTC';
 }
-setInterval(tick, 1000); tick();
+setInterval(tick,1000);tick();
 
-// ── Scenarios (mirrors demo.py — UPPERCASE severity & domain) ─────────────────
-function now() { return new Date().toISOString(); }
+// ── Real incident data from output/ (Web-Browsing-Service, Jan 12 2026) ────────
+const REPLAY_SIGNALS = [
+  { signal_id:'494ab72d', signal_type:'change',      severity:'INFO',   domain:'CHANGE',      service:'Web-Browsing-Service', timestamp:'2026-01-12T09:55:00+00:00', description:'Scheduled maintenance window started — config push initiated', source:'deploy-pipeline', trend:'EMERGING' },
+  { signal_id:'71afdcc4', signal_type:'experience',  severity:'INFO',   domain:'EXPERIENCE',  service:'Web-Browsing-Service', timestamp:'2026-01-12T10:00:00+00:00', description:'User experience metrics nominal — no anomalies detected', source:'ux-monitor', trend:'STABLE' },
+  { signal_id:'f4b1db25', signal_type:'performance', severity:'LOW',    domain:'PERFORMANCE', service:'Web-Browsing-Service', timestamp:'2026-01-12T10:00:00+00:00', description:'Response times within baseline — P99 at 180ms', source:'apm-tool', trend:'STABLE' },
+  { signal_id:'8e03b76c', signal_type:'impact',      severity:'INFO',   domain:'IMPACT',      service:'Web-Browsing-Service', timestamp:'2026-01-12T10:00:00+00:00', description:'Business metrics stable — conversion rate normal', source:'analytics', trend:'STABLE' },
+  { signal_id:'39f32f0d', signal_type:'change',      severity:'INFO',   domain:'CHANGE',      service:'Web-Browsing-Service', timestamp:'2026-01-12T10:02:00+00:00', description:'Config push completed — new routing rules applied to edge nodes', source:'deploy-pipeline', trend:'EMERGING' },
+  { signal_id:'55b5f029', signal_type:'performance', severity:'HIGH',   domain:'PERFORMANCE', service:'Web-Browsing-Service', timestamp:'2026-01-12T10:05:00+00:00', description:'P95 latency spike detected: 1800ms — 6x above baseline after config push', source:'apm-tool', trend:'WORSENING' },
+  { signal_id:'9b1e265d', signal_type:'experience',  severity:'HIGH',   domain:'EXPERIENCE',  service:'Web-Browsing-Service', timestamp:'2026-01-12T10:05:00+00:00', description:'Page load failures increasing — 4.2% error rate across browsing endpoints', source:'ux-monitor', trend:'WORSENING' },
+  { signal_id:'abe04983', signal_type:'impact',      severity:'MEDIUM', domain:'IMPACT',      service:'Web-Browsing-Service', timestamp:'2026-01-12T10:05:00+00:00', description:'Session abandonment rate elevated: +23% above hourly average', source:'analytics', trend:'WORSENING' },
+  { signal_id:'bfbbda84', signal_type:'impact',      severity:'HIGH',   domain:'IMPACT',      service:'Web-Browsing-Service', timestamp:'2026-01-12T10:10:00+00:00', description:'Revenue impact confirmed — checkout completion rate dropped 18%', source:'business-monitor', trend:'WORSENING' },
+];
 
+// ── Built-in scenarios ─────────────────────────────────────────────────────────
+function now(){ return new Date().toISOString(); }
 const SCENARIOS = {
-  stable: {
-    signals: [
-      { signal_id:'st-001', signal_type:'performance', severity:'LOW',  domain:'PERFORMANCE', service:'Auth-Service',   timestamp: now(), description:'All endpoints within SLO. P99 latency: 45ms.', source:'apm-tool', trend:'STABLE' },
-      { signal_id:'st-002', signal_type:'health',      severity:'LOW',  domain:'HEALTH',      service:'Auth-Service',   timestamp: now(), description:'Health checks passing — all 6 replicas healthy.', source:'k8s-monitor', trend:'STABLE' },
-    ]
-  },
-  degraded: {
-    signals: [
-      { signal_id:'dg-001', signal_type:'performance', severity:'MEDIUM', domain:'PERFORMANCE', service:'Search-Service', timestamp: now(), description:'P95 latency elevated: 850ms vs 300ms SLO.', source:'apm-tool', trend:'SUSTAINED' },
-      { signal_id:'dg-002', signal_type:'change',      severity:'MEDIUM', domain:'CHANGE',      service:'Search-Service', timestamp: now(), description:'Config change deployed: search ranking weights updated.', source:'deploy-pipeline', trend:'EMERGING' },
-      { signal_id:'dg-003', signal_type:'experience',  severity:'MEDIUM', domain:'EXPERIENCE',  service:'Search-Service', timestamp: now(), description:'User-reported search quality drop — 23 support tickets in 30 min.', source:'support-tracker', trend:'WORSENING' },
-    ]
-  },
-  'at-risk': {
-    signals: [
-      { signal_id:'ar-001', signal_type:'failure',     severity:'CRITICAL', domain:'FAILURE',     service:'Payment-Service', timestamp: now(), description:'Database connection pool exhausted — all threads blocked.', source:'db-monitor', trend:'WORSENING' },
-      { signal_id:'ar-002', signal_type:'performance', severity:'HIGH',     domain:'PERFORMANCE', service:'Payment-Service', timestamp: now(), description:'P99 latency spike: 4200ms vs 200ms baseline.', source:'apm-tool', trend:'WORSENING' },
-      { signal_id:'ar-003', signal_type:'experience',  severity:'HIGH',     domain:'EXPERIENCE',  service:'Payment-Service', timestamp: now(), description:'Error rate elevated: 8.3% over last 5 minutes.', source:'error-tracker', trend:'SUSTAINED' },
-      { signal_id:'ar-004', signal_type:'impact',      severity:'HIGH',     domain:'IMPACT',      service:'Payment-Service', timestamp: now(), description:'Checkout failure rate: 12% — revenue impact confirmed.', source:'business-monitor', trend:'WORSENING' },
-    ]
-  }
+  stable: { signals:[
+    { signal_id:'st-001',signal_type:'performance',severity:'LOW', domain:'PERFORMANCE',service:'Auth-Service',   timestamp:now(),description:'All endpoints within SLO. P99 latency: 45ms.',source:'apm-tool',trend:'STABLE'},
+    { signal_id:'st-002',signal_type:'health',     severity:'LOW', domain:'HEALTH',     service:'Auth-Service',   timestamp:now(),description:'Health checks passing — all 6 replicas healthy.',source:'k8s-monitor',trend:'STABLE'},
+  ]},
+  degraded: { signals:[
+    { signal_id:'dg-001',signal_type:'performance',severity:'MEDIUM',domain:'PERFORMANCE',service:'Search-Service',timestamp:now(),description:'P95 latency elevated: 850ms vs 300ms SLO.',source:'apm-tool',trend:'SUSTAINED'},
+    { signal_id:'dg-002',signal_type:'change',     severity:'MEDIUM',domain:'CHANGE',     service:'Search-Service',timestamp:now(),description:'Config change deployed: search ranking weights updated.',source:'deploy-pipeline',trend:'EMERGING'},
+    { signal_id:'dg-003',signal_type:'experience', severity:'MEDIUM',domain:'EXPERIENCE', service:'Search-Service',timestamp:now(),description:'User-reported search quality drop — 23 support tickets in 30 min.',source:'support-tracker',trend:'WORSENING'},
+  ]},
+  'at-risk': { signals:[
+    { signal_id:'ar-001',signal_type:'failure',    severity:'CRITICAL',domain:'FAILURE',    service:'Payment-Service',timestamp:now(),description:'Database connection pool exhausted — all threads blocked.',source:'db-monitor',trend:'WORSENING'},
+    { signal_id:'ar-002',signal_type:'performance',severity:'HIGH',   domain:'PERFORMANCE',service:'Payment-Service',timestamp:now(),description:'P99 latency spike: 4200ms vs 200ms baseline.',source:'apm-tool',trend:'WORSENING'},
+    { signal_id:'ar-003',signal_type:'experience', severity:'HIGH',   domain:'EXPERIENCE', service:'Payment-Service',timestamp:now(),description:'Error rate elevated: 8.3% over last 5 minutes.',source:'error-tracker',trend:'SUSTAINED'},
+    { signal_id:'ar-004',signal_type:'impact',     severity:'HIGH',   domain:'IMPACT',     service:'Payment-Service',timestamp:now(),description:'Checkout failure rate: 12% — revenue impact confirmed.',source:'business-monitor',trend:'WORSENING'},
+  ]},
 };
 
-// ── State engine (JS port of state_engine.py) ─────────────────────────────────
-const SEV_WEIGHT = { CRITICAL:10, HIGH:5, MEDIUM:2, LOW:1, INFO:0 };
+// ── State engine (JS port of state_engine.py) ──────────────────────────────────
 const DEGRADED_SEVS  = new Set(['MEDIUM','HIGH']);
 const AT_RISK_SEVS   = new Set(['HIGH','CRITICAL']);
 const CRITICAL_DOMAINS = new Set(['EXPERIENCE','PERFORMANCE','FAILURE','IMPACT']);
 const WINDOW_MINUTES = 15;
+const SEV_COLOR = { CRITICAL:'var(--atrisk)',HIGH:'#ff6b1a',MEDIUM:'var(--degraded)',LOW:'var(--stable)',INFO:'var(--text3)' };
 
-function determineState(signals) {
-  if (!signals || signals.length === 0) return { state:'STABLE', service:null, evidence:[], reason:['No signals present'], evaluated_at: new Date().toISOString() };
-
+function determineState(signals, useWindow=true) {
+  if (!signals||signals.length===0) return {state:'STABLE',service:null,evidence:[],reason:['No signals'],evaluated_at:new Date().toISOString()};
   const asOf = new Date();
-  const windowMs = WINDOW_MINUTES * 60 * 1000;
-
-  // Group by service (first service wins — mirrors Python engine)
-  const serviceMap = {};
-  for (const s of signals) {
-    if (!serviceMap[s.service]) serviceMap[s.service] = [];
-    serviceMap[s.service].push(s);
+  const windowMs = WINDOW_MINUTES*60*1000;
+  const serviceMap={};
+  for(const s of signals){ if(!serviceMap[s.service]) serviceMap[s.service]=[]; serviceMap[s.service].push(s); }
+  const [service,svcSigs] = Object.entries(serviceMap)[0];
+  const active = useWindow ? svcSigs.filter(s=>Math.abs(asOf-new Date(s.timestamp))<=windowMs) : svcSigs;
+  if(active.length===0) return {state:'STABLE',service,evidence:[],reason:['No recent signals within correlation window'],evaluated_at:asOf.toISOString(),allSignals:svcSigs};
+  const degradedEv=[],atRiskEv=[];
+  for(const s of active){
+    const sev=(s.severity||'').toUpperCase(), dom=(s.domain||'').toUpperCase();
+    if(DEGRADED_SEVS.has(sev)) degradedEv.push(s);
+    if(AT_RISK_SEVS.has(sev)&&CRITICAL_DOMAINS.has(dom)) atRiskEv.push(s);
   }
-  const [service, svcSignals] = Object.entries(serviceMap)[0];
-
-  // Filter within window
-  const active = svcSignals.filter(s => {
-    const ts = new Date(s.timestamp);
-    return Math.abs(asOf - ts) <= windowMs;
-  });
-
-  if (active.length === 0) return { state:'STABLE', service, evidence:[], reason:['No recent signals within correlation window'], evaluated_at: asOf.toISOString(), allSignals: svcSignals };
-
-  const degradedEv = [], atRiskEv = [];
-  for (const s of active) {
-    const sev = (s.severity||'').toUpperCase();
-    const dom = (s.domain||'').toUpperCase();
-    if (DEGRADED_SEVS.has(sev)) degradedEv.push(s);
-    if (AT_RISK_SEVS.has(sev) && CRITICAL_DOMAINS.has(dom)) atRiskEv.push(s);
-  }
-
-  let state, evidence, reason;
-  if (atRiskEv.length >= 2) {
-    state = 'AT-RISK'; evidence = atRiskEv;
-    reason = ['Multiple high-severity signals correlated across domains'];
-  } else if (degradedEv.length > 0) {
-    state = 'DEGRADED'; evidence = degradedEv;
-    reason = ['Sustained abnormal behavior detected'];
-  } else {
-    state = 'STABLE'; evidence = [];
-    reason = ['Signals present but below degradation threshold'];
-  }
-
-  return { state, service, evidence, reason, evaluated_at: asOf.toISOString(), allSignals: active };
+  let state,evidence,reason;
+  if(atRiskEv.length>=2){state='AT-RISK';evidence=atRiskEv;reason=['Multiple high-severity signals correlated across domains'];}
+  else if(degradedEv.length>0){state='DEGRADED';evidence=degradedEv;reason=['Sustained abnormal behavior detected'];}
+  else{state='STABLE';evidence=[];reason=['Signals present but below degradation threshold'];}
+  return {state,service,evidence,reason,evaluated_at:asOf.toISOString(),allSignals:active};
 }
 
-// ── Render ────────────────────────────────────────────────────────────────────
-const SEV_ORDER = ['CRITICAL','HIGH','MEDIUM','LOW','INFO'];
-const SEV_COLOR = { CRITICAL:'var(--atrisk)', HIGH:'#ff6b1a', MEDIUM:'var(--degraded)', LOW:'var(--stable)', INFO:'var(--text3)' };
+// ── Replay state ───────────────────────────────────────────────────────────────
+let replayActive=false, replayIndex=0, replayTimer=null, replaySpeed=1200;
+let replaySignals=[], replayStates=[];
+let prevState=null;
 
-function render(result, sourceLabel, allSignals) {
-  const { state, service, evidence, reason, evaluated_at } = result;
-  const stateClass = { 'STABLE':'state-stable', 'DEGRADED':'state-degraded', 'AT-RISK':'state-atrisk' }[state] || '';
-  const card = document.getElementById('state-card');
-  card.className = 'state-card ' + stateClass;
+function buildReplayStates(signals){
+  const sorted=[...signals].sort((a,b)=>new Date(a.timestamp)-new Date(b.timestamp));
+  return sorted.map((_,i)=>{
+    const slice=sorted.slice(0,i+1);
+    return determineState(slice,false);
+  });
+}
 
-  document.getElementById('service-name').textContent = service || 'Unknown Service';
-  const dt = new Date(evaluated_at);
-  document.getElementById('eval-time').textContent = 'EVALUATED ' + dt.toUTCString().replace('GMT','UTC');
-  document.getElementById('state-badge').textContent = state;
-  document.getElementById('summary-text').textContent = reason[reason.length-1] || '';
-  document.getElementById('source-label').textContent = sourceLabel || '';
+function startReplay(){
+  stopReplayTimer();
+  replaySignals=[...REPLAY_SIGNALS].sort((a,b)=>new Date(a.timestamp)-new Date(b.timestamp));
+  replayStates=buildReplayStates(replaySignals);
+  replayIndex=0; replayActive=true; prevState=null;
+  document.getElementById('replay-bar').classList.add('visible');
+  document.getElementById('replay-label').textContent='Web-Browsing-Service incident · Jan 12 2026';
+  setActiveBtn('replay');
+  buildTimeline();
+  renderReplayFrame(0);
+  startReplayTimer();
+}
 
-  // Metrics
-  const signals = allSignals || [];
-  const critHigh = signals.filter(s => ['CRITICAL','HIGH'].includes((s.severity||'').toUpperCase())).length;
-  const domains = new Set(signals.map(s => (s.domain||'').toUpperCase())).size;
-  document.getElementById('m-total').textContent  = signals.length;
-  document.getElementById('m-active').textContent = signals.length;
-  document.getElementById('m-domains').textContent= domains || '—';
-  document.getElementById('m-critical').textContent = critHigh || '—';
+function replayReset(){
+  stopReplayTimer(); replayIndex=0; prevState=null;
+  renderReplayFrame(0); startReplayTimer();
+}
 
-  // Evidence list
-  const evList = document.getElementById('evidence-list');
-  document.getElementById('ev-count').textContent = evidence.length ? evidence.length + ' signals' : '—';
-  if (evidence.length === 0) {
-    const msg = state === 'STABLE' ? 'No signals above degradation threshold' : 'No active signals within correlation window';
-    evList.innerHTML = `<li class="empty">${msg}</li>`;
+function replayToggle(){
+  if(replayTimer){ stopReplayTimer(); document.getElementById('rb-play').innerHTML='&#9654; PLAY'; }
+  else { startReplayTimer(); document.getElementById('rb-play').innerHTML='&#9646;&#9646; PAUSE'; }
+}
+
+function replayStep(dir){
+  stopReplayTimer();
+  document.getElementById('rb-play').innerHTML='&#9654; PLAY';
+  replayIndex=Math.max(0,Math.min(replaySignals.length-1,replayIndex+dir));
+  renderReplayFrame(replayIndex);
+}
+
+function setReplaySpeed(v){ replaySpeed=parseInt(v); if(replayTimer){stopReplayTimer();startReplayTimer();} }
+
+function startReplayTimer(){
+  document.getElementById('rb-play').innerHTML='&#9646;&#9646; PAUSE';
+  replayTimer=setInterval(()=>{
+    if(replayIndex>=replaySignals.length-1){ stopReplayTimer(); document.getElementById('rb-play').innerHTML='&#9654; PLAY'; return; }
+    replayIndex++; renderReplayFrame(replayIndex);
+  },replaySpeed);
+}
+function stopReplayTimer(){ if(replayTimer){clearInterval(replayTimer);replayTimer=null;} }
+
+function renderReplayFrame(idx){
+  const result=replayStates[idx];
+  const visibleSignals=replaySignals.slice(0,idx+1);
+
+  // State transition flash
+  if(prevState && prevState!==result.state){
+    triggerFlash(result.state);
+  }
+  prevState=result.state;
+
+  // Replay position
+  const sig=replaySignals[idx];
+  const ts=new Date(sig.timestamp);
+  const timeStr=ts.getUTCHours().toString().padStart(2,'0')+':'+ts.getUTCMinutes().toString().padStart(2,'0');
+  document.getElementById('replay-pos').textContent=`Signal ${idx+1} / ${replaySignals.length}  ·  ${timeStr} UTC`;
+  document.getElementById('rb-prev').disabled=(idx===0);
+  document.getElementById('rb-next').disabled=(idx===replaySignals.length-1);
+
+  // Timeline segments
+  updateTimeline(idx);
+
+  // Main render — pass all visible signals, bypass window check
+  renderDashboard(result, `Replay · Web-Browsing-Service · signal ${idx+1}/${replaySignals.length}`, visibleSignals);
+}
+
+function triggerFlash(state){
+  const flash=document.getElementById('state-flash');
+  flash.className='state-flash';
+  void flash.offsetWidth; // reflow
+  const cls={STABLE:'flash-stable',DEGRADED:'flash-degraded','AT-RISK':'flash-atrisk'}[state]||'';
+  flash.className='state-flash '+cls;
+}
+
+// ── Timeline ───────────────────────────────────────────────────────────────────
+function buildTimeline(){
+  const tl=document.getElementById('timeline');
+  const labels=document.getElementById('tl-labels');
+  tl.innerHTML=''; labels.innerHTML='';
+  replaySignals.forEach((s,i)=>{
+    const seg=document.createElement('div');
+    seg.className='tl-seg seg-future';
+    seg.onclick=()=>{ stopReplayTimer(); document.getElementById('rb-play').innerHTML='&#9654; PLAY'; replayIndex=i; renderReplayFrame(i); };
+    seg.id='tl-seg-'+i;
+    tl.appendChild(seg);
+  });
+  const first=new Date(replaySignals[0].timestamp);
+  const last=new Date(replaySignals[replaySignals.length-1].timestamp);
+  const firstStr=first.getUTCHours().toString().padStart(2,'0')+':'+first.getUTCMinutes().toString().padStart(2,'0');
+  const lastStr=last.getUTCHours().toString().padStart(2,'0')+':'+last.getUTCMinutes().toString().padStart(2,'0');
+  labels.innerHTML=`<span>${firstStr}</span><span>← incident window →</span><span>${lastStr}</span>`;
+}
+
+function updateTimeline(currentIdx){
+  replaySignals.forEach((_,i)=>{
+    const seg=document.getElementById('tl-seg-'+i);
+    if(!seg) return;
+    const state=replayStates[i].state;
+    const stateKey={STABLE:'stable',DEGRADED:'degraded','AT-RISK':'atrisk'}[state]||'stable';
+    if(i<currentIdx) seg.className='tl-seg seg-past-'+stateKey;
+    else if(i===currentIdx) seg.className='tl-seg seg-current-'+stateKey;
+    else seg.className='tl-seg seg-future';
+  });
+}
+
+// ── Main render ────────────────────────────────────────────────────────────────
+function renderDashboard(result, sourceLabel, allSignals){
+  const {state,service,evidence,reason,evaluated_at}=result;
+  const stateClass={'STABLE':'state-stable','DEGRADED':'state-degraded','AT-RISK':'state-atrisk'}[state]||'';
+  const card=document.getElementById('state-card');
+  // preserve flash div
+  const flash=document.getElementById('state-flash');
+  card.className='state-card '+stateClass;
+  if(!document.getElementById('state-flash')) card.prepend(flash);
+
+  document.getElementById('service-name').textContent=service||'Unknown Service';
+  const dt=new Date(evaluated_at);
+  document.getElementById('eval-time').textContent='EVALUATED '+dt.toUTCString().replace('GMT','UTC');
+  document.getElementById('state-badge').textContent=state;
+  document.getElementById('summary-text').textContent=reason[reason.length-1]||'';
+  document.getElementById('source-label').textContent=sourceLabel||'';
+
+  const signals=allSignals||[];
+  const critHigh=signals.filter(s=>['CRITICAL','HIGH'].includes((s.severity||'').toUpperCase())).length;
+  const domains=new Set(signals.map(s=>(s.domain||'').toUpperCase())).size;
+  document.getElementById('m-total').textContent=signals.length;
+  document.getElementById('m-active').textContent=signals.length;
+  document.getElementById('m-domains').textContent=domains||'—';
+  document.getElementById('m-critical').textContent=critHigh||'—';
+
+  // Evidence
+  const evList=document.getElementById('evidence-list');
+  document.getElementById('ev-count').textContent=evidence.length?evidence.length+' signals':'—';
+  if(evidence.length===0){
+    const msg=state==='STABLE'?'No signals above degradation threshold':'No active signals within correlation window';
+    evList.innerHTML=`<li class="empty">${msg}</li>`;
   } else {
-    evList.innerHTML = '';
-    evidence.forEach((s, i) => {
-      const sev = (s.severity||'INFO').toUpperCase();
-      const li = document.createElement('li');
-      li.className = 'evidence-item';
-      li.style.animationDelay = (i * 0.06) + 's';
-      li.innerHTML = `
-        <span class="sev-badge sev-${sev}">${sev}</span>
-        <div>
-          <div class="ev-desc">${s.description || '—'}</div>
-          <div class="ev-meta">
-            <span class="ev-source">${s.source || ''}</span>
-            ${s.trend ? `<span class="ev-trend">${s.trend}</span>` : ''}
-            &nbsp;·&nbsp; ${(s.domain||'').toUpperCase()} / ${(s.signal_type||'').toUpperCase()}
-          </div>
-        </div>`;
+    evList.innerHTML='';
+    evidence.forEach((s,i)=>{
+      const sev=(s.severity||'INFO').toUpperCase();
+      const li=document.createElement('li');
+      li.className='evidence-item'; li.style.animationDelay=(i*.06)+'s';
+      li.innerHTML=`<span class="sev-badge sev-${sev}">${sev}</span>
+        <div><div class="ev-desc">${s.description||'—'}</div>
+        <div class="ev-meta"><span class="ev-source">${s.source||''}</span>
+        ${s.trend?`<span class="ev-trend">${s.trend}</span>`:''}
+        &nbsp;·&nbsp;${(s.domain||'').toUpperCase()} / ${(s.signal_type||'').toUpperCase()}</div></div>`;
       evList.appendChild(li);
     });
   }
 
-  // Domain panel
-  const domainPanel = document.getElementById('domain-panel');
-  const allDomains = ['EXPERIENCE','PERFORMANCE','FAILURE','IMPACT','CHANGE','HEALTH'];
-  const domainCounts = {};
-  signals.forEach(s => { const d = (s.domain||'UNKNOWN').toUpperCase(); domainCounts[d] = (domainCounts[d]||0)+1; });
-  const maxCount = Math.max(1, ...Object.values(domainCounts));
-  if (Object.keys(domainCounts).length === 0) {
-    domainPanel.innerHTML = '<div class="empty">—</div>';
-  } else {
-    domainPanel.innerHTML = '';
-    allDomains.forEach(d => {
-      const count = domainCounts[d] || 0;
-      const pct = Math.round((count / maxCount) * 100);
-      const hasSignals = count > 0;
-      // Pick fill color based on severity of signals in that domain
-      let fillColor = 'var(--text3)';
-      if (hasSignals) {
-        const domSigs = signals.filter(s => (s.domain||'').toUpperCase() === d);
-        const hasCrit = domSigs.some(s => s.severity === 'CRITICAL');
-        const hasHigh = domSigs.some(s => s.severity === 'HIGH');
-        const hasMed  = domSigs.some(s => s.severity === 'MEDIUM');
-        fillColor = hasCrit ? 'var(--atrisk)' : hasHigh ? '#ff6b1a' : hasMed ? 'var(--degraded)' : 'var(--stable)';
+  // Domain bars
+  const domainPanel=document.getElementById('domain-panel');
+  const allDomains=['EXPERIENCE','PERFORMANCE','FAILURE','IMPACT','CHANGE','HEALTH'];
+  const domainCounts={};
+  signals.forEach(s=>{const d=(s.domain||'UNKNOWN').toUpperCase();domainCounts[d]=(domainCounts[d]||0)+1;});
+  const maxCount=Math.max(1,...Object.values(domainCounts));
+  if(Object.keys(domainCounts).length===0){ domainPanel.innerHTML='<div class="empty">—</div>'; }
+  else {
+    domainPanel.innerHTML='';
+    allDomains.forEach(d=>{
+      const count=domainCounts[d]||0;
+      const pct=Math.round((count/maxCount)*100);
+      let fillColor='var(--text3)';
+      if(count>0){
+        const ds=signals.filter(s=>(s.domain||'').toUpperCase()===d);
+        const hasCrit=ds.some(s=>s.severity==='CRITICAL');
+        const hasHigh=ds.some(s=>s.severity==='HIGH');
+        const hasMed =ds.some(s=>s.severity==='MEDIUM');
+        fillColor=hasCrit?'var(--atrisk)':hasHigh?'#ff6b1a':hasMed?'var(--degraded)':'var(--stable)';
       }
-      const row = document.createElement('div');
-      row.className = 'domain-row';
-      row.innerHTML = `
-        <span class="domain-name">${d}</span>
+      const row=document.createElement('div');
+      row.className='domain-row';
+      row.innerHTML=`<span class="domain-name">${d}</span>
         <div class="domain-bar-bg"><div class="domain-bar-fill" style="width:${pct}%;background:${fillColor}"></div></div>
         <span class="domain-count">${count||''}</span>`;
       domainPanel.appendChild(row);
     });
   }
 
-  // Signal feed (all signals, newest first)
-  const feed = document.getElementById('signal-feed');
-  document.getElementById('feed-count').textContent = signals.length ? signals.length + ' signals' : '—';
-  if (signals.length === 0) {
-    feed.innerHTML = '<div class="empty">No signals loaded</div>';
-  } else {
-    feed.innerHTML = '';
-    [...signals].reverse().forEach((s, i) => {
-      const sev = (s.severity||'INFO').toUpperCase();
-      const color = SEV_COLOR[sev] || 'var(--text3)';
-      const ts = new Date(s.timestamp);
-      const timeStr = ts.getUTCHours().toString().padStart(2,'0') + ':' +
-                      ts.getUTCMinutes().toString().padStart(2,'0') + ':' +
-                      ts.getUTCSeconds().toString().padStart(2,'0');
-      const div = document.createElement('div');
-      div.className = 'feed-item';
-      div.style.animationDelay = (i * 0.03) + 's';
-      div.innerHTML = `
-        <span class="feed-ts">${timeStr}</span>
-        <span class="feed-sev" style="color:${color}">${sev}</span>
-        <span class="feed-msg">${s.description || '—'} <span style="color:var(--text3)">· ${s.source||''}</span></span>`;
-      feed.appendChild(div);
-    });
-  }
-
-  // Update scenario button states
-  ['stable','degraded','at-risk'].forEach(k => {
-    const el = document.getElementById('btn-'+k);
-    if (el) { el.className = 'scn-btn'; }
+  // Signal feed — highlight newest signal in replay mode
+  const feed=document.getElementById('signal-feed');
+  document.getElementById('feed-count').textContent=signals.length?signals.length+' signals':'—';
+  if(signals.length===0){ feed.innerHTML='<div class="empty">No signals loaded</div>'; return; }
+  feed.innerHTML='';
+  [...signals].reverse().forEach((s,i)=>{
+    const sev=(s.severity||'INFO').toUpperCase();
+    const color=SEV_COLOR[sev]||'var(--text3)';
+    const ts=new Date(s.timestamp);
+    const timeStr=ts.getUTCHours().toString().padStart(2,'0')+':'+
+                  ts.getUTCMinutes().toString().padStart(2,'0')+':'+
+                  ts.getUTCSeconds().toString().padStart(2,'0');
+    const div=document.createElement('div');
+    div.className='feed-item'+(i===0&&replayActive?' feed-new':'');
+    div.style.animationDelay=(i*.03)+'s';
+    div.innerHTML=`<span class="feed-ts">${timeStr}</span>
+      <span class="feed-sev" style="color:${color}">${sev}</span>
+      <span class="feed-msg">${s.description||'—'} <span style="color:var(--text3)">· ${s.source||''}</span></span>`;
+    feed.appendChild(div);
   });
 }
 
-// ── Scenario loader ───────────────────────────────────────────────────────────
-function loadScenario(name) {
-  const scn = SCENARIOS[name];
-  if (!scn) return;
-  const result = determineState(scn.signals);
-  const label = 'Built-in scenario: ' + name;
-  render(result, label, result.allSignals || scn.signals);
+// ── Scenario loader ────────────────────────────────────────────────────────────
+function loadScenario(name){
+  stopReplayTimer(); replayActive=false; prevState=null;
+  document.getElementById('replay-bar').classList.remove('visible');
+  const scn=SCENARIOS[name]; if(!scn) return;
+  const result=determineState(scn.signals);
+  renderDashboard(result,'Built-in scenario: '+name, result.allSignals||scn.signals);
+  setActiveBtn(name);
+}
 
-  // Highlight active button
-  ['stable','degraded','at-risk'].forEach(k => {
-    const el = document.getElementById('btn-'+k);
-    if (!el) return;
-    el.className = 'scn-btn';
-    if (k === name) {
-      const cls = { stable:'active-stable', degraded:'active-degraded', 'at-risk':'active-atrisk' }[k];
-      el.className = 'scn-btn ' + cls;
+function setActiveBtn(name){
+  ['stable','degraded','at-risk','replay'].forEach(k=>{
+    const el=document.getElementById('btn-'+k); if(!el) return;
+    el.className='scn-btn';
+    if(k===name){
+      const cls={stable:'active-stable',degraded:'active-degraded','at-risk':'active-atrisk',replay:'active-replay'}[k];
+      el.className='scn-btn '+cls;
     }
   });
 }
 
-// ── File drop / load ──────────────────────────────────────────────────────────
-function loadFiles(files) {
-  if (!files || files.length === 0) return;
-  const allSignals = [];
-  let loaded = 0;
-  const names = [];
-  Array.from(files).forEach(f => {
+// ── File drop / load ───────────────────────────────────────────────────────────
+function loadFiles(files){
+  if(!files||files.length===0) return;
+  stopReplayTimer(); replayActive=false;
+  document.getElementById('replay-bar').classList.remove('visible');
+  const allSignals=[]; let loaded=0; const names=[];
+  Array.from(files).forEach(f=>{
     names.push(f.name);
-    const reader = new FileReader();
-    reader.onload = e => {
-      try {
-        const data = JSON.parse(e.target.result);
-        if (Array.isArray(data)) allSignals.push(...data);
-        else if (data.signals) allSignals.push(...data.signals);
-      } catch(err) { console.warn('Could not parse', f.name); }
+    const reader=new FileReader();
+    reader.onload=e=>{
+      try{
+        const data=JSON.parse(e.target.result);
+        if(Array.isArray(data)) allSignals.push(...data);
+        else if(data.signals) allSignals.push(...data.signals);
+      }catch(err){console.warn('Could not parse',f.name);}
       loaded++;
-      if (loaded === files.length) {
-        const result = determineState(allSignals);
-        render(result, 'Files: ' + names.join(', '), result.allSignals || allSignals);
-        ['stable','degraded','at-risk'].forEach(k => {
-          const el = document.getElementById('btn-'+k);
-          if (el) el.className = 'scn-btn';
-        });
+      if(loaded===files.length){
+        const result=determineState(allSignals);
+        renderDashboard(result,'Files: '+names.join(', '),result.allSignals||allSignals);
+        setActiveBtn(null);
       }
     };
     reader.readAsText(f);
   });
 }
 
-const dz = document.getElementById('drop-zone');
-dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag-over'); });
-dz.addEventListener('dragleave', () => dz.classList.remove('drag-over'));
-dz.addEventListener('drop', e => {
-  e.preventDefault(); dz.classList.remove('drag-over');
-  loadFiles(e.dataTransfer.files);
-});
-document.getElementById('file-input').addEventListener('change', e => loadFiles(e.target.files));
+const dz=document.getElementById('drop-zone');
+dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('drag-over');});
+dz.addEventListener('dragleave',()=>dz.classList.remove('drag-over'));
+dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('drag-over');loadFiles(e.dataTransfer.files);});
+document.getElementById('file-input').addEventListener('change',e=>loadFiles(e.target.files));
 
-// ── Boot with at-risk ─────────────────────────────────────────────────────────
+// ── Boot ───────────────────────────────────────────────────────────────────────
 loadScenario('at-risk');
 </script>
 </body>
