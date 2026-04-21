@@ -12,6 +12,8 @@ The framework is intentionally designed to be:
 
 OSF focuses on **clarifying the present**, not predicting the future.
 
+**[Live Demo →](https://splashevolution.github.io/operational-state-framework/)**
+
 ---
 
 ## What OSF Is
