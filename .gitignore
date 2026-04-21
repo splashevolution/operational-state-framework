@@ -1,0 +1,26 @@
+﻿# Python
+__pycache__/
+*.pyc
+*.egg-info/
+dist/
+build/
+
+# Virtual environment
+.venv/
+
+# Logs
+*.log
+
+# Environment / secrets
+.env
+*.env.local
+*.env.*.local
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Raw / proprietary source data only
+data/raw/

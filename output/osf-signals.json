@@ -1,0 +1,74 @@
+[
+  {
+    "signal_id": "71afdcc4-56ab-4d9f-b59a-e01e080e226a",
+    "timestamp": "2026-01-12T10:00:00+00:00",
+    "service": "Web-Browsing-Service",
+    "domain": "EXPERIENCE",
+    "signal_type": "CRASH_RATE",
+    "severity": "INFO",
+    "trend": "UNKNOWN",
+    "confidence": "MEDIUM",
+    "source": "Mozilla-Telemetry",
+    "description": "Crash rate 2.20%, trend UNKNOWN"
+  },
+  {
+    "signal_id": "9b1e265d-4cd9-45a7-92cc-1856bb6d1fbc",
+    "timestamp": "2026-01-12T10:05:00+00:00",
+    "service": "Web-Browsing-Service",
+    "domain": "EXPERIENCE",
+    "signal_type": "CRASH_RATE",
+    "severity": "HIGH",
+    "trend": "UP",
+    "confidence": "MEDIUM",
+    "source": "Mozilla-Telemetry",
+    "description": "Crash rate 2.90%, trend UP"
+  },
+  {
+    "signal_id": "f4b1db25-2073-42b9-9c78-8b80c4ce9242",
+    "timestamp": "2026-01-12T10:00:00+00:00",
+    "service": "Web-Browsing-Service",
+    "domain": "PERFORMANCE",
+    "signal_type": "LATENCY",
+    "severity": "LOW",
+    "trend": "UNKNOWN",
+    "confidence": "MEDIUM",
+    "source": "Performance-Monitor",
+    "description": "Latency 376 ms, trend UNKNOWN"
+  },
+  {
+    "signal_id": "55b5f029-31fc-4625-bb23-2366563e8885",
+    "timestamp": "2026-01-12T10:05:00+00:00",
+    "service": "Web-Browsing-Service",
+    "domain": "PERFORMANCE",
+    "signal_type": "LATENCY",
+    "severity": "HIGH",
+    "trend": "UP",
+    "confidence": "MEDIUM",
+    "source": "Performance-Monitor",
+    "description": "Latency 610 ms, trend UP"
+  },
+  {
+    "signal_id": "494ab72d-da71-4f40-8035-60768baf092c",
+    "timestamp": "2026-01-12T09:55:00+00:00",
+    "service": "Web-Browsing-Service",
+    "domain": "CHANGE",
+    "signal_type": "PATCH_APPLIED",
+    "severity": "INFO",
+    "trend": "UNKNOWN",
+    "confidence": "HIGH",
+    "source": "Change-System",
+    "description": "January security patch deployed"
+  },
+  {
+    "signal_id": "39f32f0d-a61c-4d9c-b0fb-703e81581d60",
+    "timestamp": "2026-01-12T10:02:00+00:00",
+    "service": "Web-Browsing-Service",
+    "domain": "CHANGE",
+    "signal_type": "CONFIG_CHANGE",
+    "severity": "INFO",
+    "trend": "UNKNOWN",
+    "confidence": "HIGH",
+    "source": "Change-System",
+    "description": "Updated browser policy settings"
+  }
+]

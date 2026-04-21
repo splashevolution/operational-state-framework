@@ -1,0 +1,26 @@
+[
+  {
+    "signal_id": "494ab72d-da71-4f40-8035-60768baf092c",
+    "timestamp": "2026-01-12T09:55:00+00:00",
+    "service": "Web-Browsing-Service",
+    "domain": "CHANGE",
+    "signal_type": "PATCH_APPLIED",
+    "severity": "INFO",
+    "trend": "UNKNOWN",
+    "confidence": "HIGH",
+    "source": "Change-System",
+    "description": "January security patch deployed"
+  },
+  {
+    "signal_id": "39f32f0d-a61c-4d9c-b0fb-703e81581d60",
+    "timestamp": "2026-01-12T10:02:00+00:00",
+    "service": "Web-Browsing-Service",
+    "domain": "CHANGE",
+    "signal_type": "CONFIG_CHANGE",
+    "severity": "INFO",
+    "trend": "UNKNOWN",
+    "confidence": "HIGH",
+    "source": "Change-System",
+    "description": "Updated browser policy settings"
+  }
+]

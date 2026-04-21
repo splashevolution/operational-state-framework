@@ -1,0 +1,26 @@
+[
+  {
+    "signal_id": "71afdcc4-56ab-4d9f-b59a-e01e080e226a",
+    "timestamp": "2026-01-12T10:00:00+00:00",
+    "service": "Web-Browsing-Service",
+    "domain": "EXPERIENCE",
+    "signal_type": "CRASH_RATE",
+    "severity": "INFO",
+    "trend": "UNKNOWN",
+    "confidence": "MEDIUM",
+    "source": "Mozilla-Telemetry",
+    "description": "Crash rate 2.20%, trend UNKNOWN"
+  },
+  {
+    "signal_id": "9b1e265d-4cd9-45a7-92cc-1856bb6d1fbc",
+    "timestamp": "2026-01-12T10:05:00+00:00",
+    "service": "Web-Browsing-Service",
+    "domain": "EXPERIENCE",
+    "signal_type": "CRASH_RATE",
+    "severity": "HIGH",
+    "trend": "UP",
+    "confidence": "MEDIUM",
+    "source": "Mozilla-Telemetry",
+    "description": "Crash rate 2.90%, trend UP"
+  }
+]

@@ -1,0 +1,126 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "OSF Signal Schema",
+  "description": "Canonical schema for Operational State Framework (OSF) signals. This schema defines the normalized, tool-agnostic signal contract used for correlation and state determination. \n\n**Adapter Constraint**: Producers operating at the Trace Boundary Adapter layer MUST NOT emit severity, trend, or confidence. These fields are reserved for OSF Core enrichment during reasoning.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "signal_id",
+    "timestamp",
+    "service",
+    "domain",
+    "signal_type",
+    "source",
+    "description"
+  ],
+  "properties": {
+    "measurements": {
+      "type": "object",
+      "description": "Objective numeric observations associated with the signal. Used for deterministic reasoning by consumers.",
+      "additionalProperties": {
+        "type": "number"
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Contextual metadata such as trace IDs, window duration, etc.",
+      "additionalProperties": true
+    },
+    "signal_id": {
+      "type": "string",
+      "description": "Globally unique identifier for the signal instance.",
+      "minLength": 1
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 timestamp indicating when the signal occurred (not when it was ingested)."
+    },
+    "service": {
+      "type": "string",
+      "description": "Logical service name associated with the signal (e.g., Email-Service, Customer-Portal).",
+      "minLength": 1
+    },
+    "domain": {
+      "type": "string",
+      "description": "Operational domain that the signal represents.",
+      "enum": [
+        "EXPERIENCE",
+        "PERFORMANCE",
+        "HEALTH",
+        "FAILURE",
+        "IMPACT",
+        "CHANGE"
+      ]
+    },
+    "signal_type": {
+      "type": "string",
+      "description": "Specific classification of the signal within its domain.",
+      "enum": [
+        "CRASH_RATE",
+        "RESPONSE_DELAY",
+        "SESSION_FAILURE",
+        "EXPERIENCE_SCORE",
+        "LATENCY",
+        "ERROR_RATE",
+        "THROUGHPUT",
+        "TIMEOUT",
+        "CPU_PRESSURE",
+        "MEMORY_PRESSURE",
+        "DISK_PRESSURE",
+        "RESOURCE_SATURATION",
+        "APP_CRASH",
+        "OS_CRASH",
+        "SERVICE_RESTART",
+        "ERROR_BURST",
+        "TICKET_SPIKE",
+        "SLA_RISK",
+        "USER_COMPLAINT",
+        "PATCH_APPLIED",
+        "CONFIG_CHANGE",
+        "DEPLOYMENT",
+        "VERSION_CHANGE"
+      ]
+    },
+    "severity": {
+      "type": "string",
+      "description": "OSF-normalized severity level of the signal.",
+      "enum": [
+        "INFO",
+        "LOW",
+        "MEDIUM",
+        "HIGH",
+        "CRITICAL"
+      ]
+    },
+    "trend": {
+      "type": "string",
+      "description": "Direction of change associated with the signal over time.",
+      "enum": [
+        "UP",
+        "DOWN",
+        "FLAT",
+        "UNKNOWN"
+      ]
+    },
+    "confidence": {
+      "type": "string",
+      "description": "Confidence level indicating the reliability of the signal.",
+      "enum": [
+        "LOW",
+        "MEDIUM",
+        "HIGH"
+      ]
+    },
+    "source": {
+      "type": "string",
+      "description": "Originating data source or tool that produced the signal.",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "description": "Human-readable explanation of the signal suitable for non-technical stakeholders.",
+      "minLength": 1
+    }
+  }
+}

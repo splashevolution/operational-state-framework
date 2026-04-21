@@ -1,0 +1,38 @@
+[
+  {
+    "signal_id": "8e03b76c-0f3a-4461-9ec3-f65b020d94ad",
+    "timestamp": "2026-01-12T10:00:00+00:00",
+    "service": "Web-Browsing-Service",
+    "domain": "IMPACT",
+    "signal_type": "TICKET_SPIKE",
+    "severity": "INFO",
+    "trend": "UNKNOWN",
+    "confidence": "HIGH",
+    "source": "ITSM-System",
+    "description": "3 user tickets observed"
+  },
+  {
+    "signal_id": "abe04983-acdd-4209-b8d5-7dc96f25c300",
+    "timestamp": "2026-01-12T10:05:00+00:00",
+    "service": "Web-Browsing-Service",
+    "domain": "IMPACT",
+    "signal_type": "TICKET_SPIKE",
+    "severity": "MEDIUM",
+    "trend": "UP",
+    "confidence": "HIGH",
+    "source": "ITSM-System",
+    "description": "18 user tickets observed"
+  },
+  {
+    "signal_id": "bfbbda84-6844-4f91-8706-5f92288f3aaa",
+    "timestamp": "2026-01-12T10:10:00+00:00",
+    "service": "Web-Browsing-Service",
+    "domain": "IMPACT",
+    "signal_type": "TICKET_SPIKE",
+    "severity": "HIGH",
+    "trend": "UP",
+    "confidence": "HIGH",
+    "source": "ITSM-System",
+    "description": "35 user tickets observed"
+  }
+]
